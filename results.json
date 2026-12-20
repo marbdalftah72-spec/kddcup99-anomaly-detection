@@ -1,0 +1,78 @@
+{
+  "dataset": {
+    "full_set": {
+      "n": 494021,
+      "attacks": 396743,
+      "rate": 0.8030893423558918
+    },
+    "n_samples": 100000,
+    "n_features": 41,
+    "n_anomalies": 20000,
+    "n_normal": 80000,
+    "anomaly_rate": 0.2,
+    "missing": 0,
+    "duplicates": 22157,
+    "top_attacks": {
+      "smurf": 14107,
+      "neptune": 5433,
+      "back": 119,
+      "ipsweep": 75,
+      "satan": 74,
+      "warezclient": 59,
+      "teardrop": 54,
+      "portsweep": 49
+    },
+    "n_attack_types": 16
+  },
+  "split": {
+    "train_normal": 20000,
+    "test": 80000,
+    "test_anomalies": 20000
+  },
+  "contamination": 0.2,
+  "best_model": "One-Class SVM",
+  "results": {
+    "Isolation Forest": {
+      "roc_auc": 0.9587340470833332,
+      "pr_auc": 0.8816567250613202,
+      "precision": 0.6176825308470173,
+      "recall": 0.9987,
+      "f1": 0.7632841011139347,
+      "cm": [
+        47637,
+        12363,
+        26,
+        19974
+      ],
+      "fit_time_s": 0.57
+    },
+    "Local Outlier Factor": {
+      "roc_auc": 0.9685854933333334,
+      "pr_auc": 0.854588994306784,
+      "precision": 0.6134353114633248,
+      "recall": 0.99855,
+      "f1": 0.7599893446989877,
+      "cm": [
+        47415,
+        12585,
+        29,
+        19971
+      ],
+      "fit_time_s": 1.68
+    },
+    "One-Class SVM": {
+      "roc_auc": 0.9974520083333334,
+      "pr_auc": 0.9903249634950984,
+      "precision": 0.6169582523373137,
+      "recall": 0.99975,
+      "f1": 0.7630368829781145,
+      "cm": [
+        47586,
+        12414,
+        5,
+        19995
+      ],
+      "fit_time_s": 9.68
+    }
+  }
+}
