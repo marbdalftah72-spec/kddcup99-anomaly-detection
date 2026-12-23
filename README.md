@@ -52,3 +52,58 @@ more than reviewing a false alarm, but it is not a production alerting
 threshold. KDD Cup 99 is also an old, heavily duplicated benchmark
 (22,157 duplicate rows in the sample), so these scores describe this
 benchmark, not modern traffic.
+---
+
+## Figures, reproduction and model card
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+
+### Figures from the committed run (`figs/`)
+
+| ![GitHub](https://img.shields.io/badge/-ROC_curves-181717?style=flat&logo=github&logoColor=white) | ![GitHub](https://img.shields.io/badge/-Precision--Recall-181717?style=flat&logo=github&logoColor=white) |
+|---|---|
+| ![ROC curves for Isolation Forest, Local Outlier Factor and One-Class SVM](figs/f5_roc.png) | ![Precision-Recall curves for the three detectors](figs/f6_pr.png) |
+
+| ![GitHub](https://img.shields.io/badge/-Confusion_matrices-181717?style=flat&logo=github&logoColor=white) | ![GitHub](https://img.shields.io/badge/-PCA_projection-181717?style=flat&logo=github&logoColor=white) |
+|---|---|
+| ![Confusion matrices for the three detectors](figs/f7_confusion.png) | ![PCA projection of the test set with flagged anomalies](figs/f8_pca.png) |
+
+Also in `figs/`: class balance (`f1_class_balance.png`), most frequent attack
+types (`f2_attack_types.png`), feature distributions (`f3_feature_dist.png`)
+and anomaly-score histograms (`f4_score_hist.png`).
+
+### Reproduce
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+
+```bash
+pip install -r requirements.txt
+python code/anomaly_detection.py
+python -m unittest discover -s tests -v
+```
+
+Run from the repository root: the script writes `results.json` and the eight
+figures under `figs/` relative to the working directory, and
+`fetch_kddcup99` downloads the dataset on first use. The tests do not retrain
+anything; they verify that the committed `results.json` is internally
+consistent (confusion matrices sum to the 80,000-row test set, and
+precision/recall match the matrices exactly).
+
+### Model card and one more limitation
+
+![GitHub](https://img.shields.io/badge/-Model_card-181717?style=flat&logo=github&logoColor=white)
+[`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) records hyperparameters, the full
+confusion matrices, fit-time costs and the ranking-versus-operating-point
+reading of the results.
+
+One limitation worth stating next to the headline numbers: the three
+categorical features (`protocol_type`, `service`, `flag`) are coerced with
+`pd.to_numeric(errors="coerce")` and filled with 0 in
+`code/anomaly_detection.py`, so they carry no signal in this run. One-hot
+encoding them, deduplicating the 22,157 duplicate sample rows, and tuning the
+contamination threshold on a validation split are the next experiments.
