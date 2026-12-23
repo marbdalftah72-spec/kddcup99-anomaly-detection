@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t d">
+<title id="t">KDD Cup 99 Anomaly Detection logo</title>
+<desc id="d">Shield with network nodes and a highlighted anomalous spike</desc>
+<rect x="8" y="8" width="224" height="224" rx="48" fill="#0b2239"/>
+<path d="M120 34 L188 58 V118 C188 162 160 192 120 208 C80 192 52 162 52 118 V58 Z" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linejoin="round"/>
+<g stroke="#7dd3fc" stroke-width="5" stroke-linecap="round">
+<path d="M82 140 L108 112 L132 128 L160 84" fill="none"/>
+<path d="M82 140 L132 128" fill="none" opacity=".55"/>
+</g>
+<g fill="#e0f2fe">
+<circle cx="82" cy="140" r="10"/><circle cx="108" cy="112" r="10"/><circle cx="132" cy="128" r="10"/>
+</g>
+<circle cx="160" cy="84" r="17" fill="none" stroke="#f59e0b" stroke-width="7"/>
+<circle cx="160" cy="84" r="8" fill="#fbbf24"/>
+</svg>
